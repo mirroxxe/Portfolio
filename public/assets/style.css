@@ -1577,11 +1577,44 @@ html {
   pointer-events: none;
 }
 
+/* phones: no pinned deck — a calm list where each picture rises in and settles */
 @media (max-width: 600px) {
+  .gallery--stack {
+    gap: 14px;
+  }
+
   .gallery--stack .frame {
-    top: var(--stack-top, 84px);
-    margin-bottom: 8vh;
-    border-radius: 10px;
+    position: relative;
+    top: auto;
+    width: 100%;
+    margin-bottom: 0;
+    border-radius: 12px;
+    transform: none;
+  }
+
+  .gallery--stack .frame::after,
+  .gallery--stack .frame-zoom {
+    display: none;
+  }
+
+  .js .gallery--stack .frame[data-reveal] {
+    transform: translate3d(0, 36px, 0) scale(0.96);
+    clip-path: inset(8% 4% 0 4% round 12px);
+    opacity: 0.4;
+    transition: clip-path 1.1s var(--ease-out), transform 1.1s var(--ease-out), opacity 0.8s ease;
+  }
+
+  .js .gallery--stack .frame[data-reveal].is-visible {
+    transform: none;
+    clip-path: inset(0 0 0 0 round 12px);
+    opacity: 1;
+  }
+
+  .stack-count {
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 9px;
+    font-size: 10px;
   }
 }
 

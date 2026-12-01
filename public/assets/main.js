@@ -190,8 +190,13 @@
     });
     if (reduce) return;
     let ticking = false;
+    const phone = window.matchMedia('(max-width: 600px)');
     const update = () => {
       ticking = false;
+      if (phone.matches) {
+        all.forEach(({ f }) => { f.style.removeProperty('--stack-s'); f.style.removeProperty('--stack-dim'); });
+        return;
+      }
       const top = (header ? header.offsetHeight : 76) + 16;
       document.documentElement.style.setProperty('--stack-top', `${top}px`);
       const vh = window.innerHeight;
