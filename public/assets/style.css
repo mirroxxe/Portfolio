@@ -1506,6 +1506,81 @@ html {
   clip-path: inset(0 0 0 0);
 }
 
+/* stacked slide decks (gallery: stack): every slide pins under the header and the
+   next one slides over it, while the one underneath shrinks back and dims */
+.gallery--stack {
+  gap: 0;
+}
+
+.gallery--stack .frame {
+  position: sticky;
+  top: var(--stack-top, 92px);
+  margin-bottom: 14vh;
+  transform-origin: 50% 0;
+  transform: scale(var(--stack-s, 1));
+  border-radius: 14px;
+}
+
+.gallery--stack .frame:last-child {
+  margin-bottom: 0;
+}
+
+.gallery--stack .frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  opacity: var(--stack-dim, 0);
+  pointer-events: none;
+}
+
+/* the picture eases in from a slight zoom as the slide is unmasked */
+.js .gallery--stack .frame[data-reveal] img {
+  scale: 1.12;
+  transition: scale 1.6s var(--ease-out);
+}
+
+.js .gallery--stack .frame[data-reveal].is-visible img {
+  scale: 1;
+}
+
+.js .gallery--stack .frame[data-reveal] {
+  transform: scale(var(--stack-s, 1));
+  clip-path: inset(22% 6% 0 6% round 14px);
+  transition: clip-path 1.4s var(--ease-out);
+}
+
+.js .gallery--stack .frame[data-reveal].is-visible {
+  clip-path: inset(0 0 0 0 round 14px);
+}
+
+.stack-count {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .gallery--stack .frame {
+    top: var(--stack-top, 84px);
+    margin-bottom: 8vh;
+    border-radius: 10px;
+  }
+}
+
 /* --- headings: word by word ------------------------------------------ */
 
 .w {

@@ -447,7 +447,7 @@ function projectPage(p) {
       i += 1;
     }
   }
-  const gallery = galleryParts.length ? `<div class="gallery">\n${galleryParts.join('\n')}\n</div>` : '';
+  const gallery = galleryParts.length ? `<div class="gallery${p.gallery === 'stack' ? ' gallery--stack' : ''}">\n${galleryParts.join('\n')}\n</div>` : '';
 
   let nextP = null;
   for (let i = 1; i < projects.length && !nextP; i++) {

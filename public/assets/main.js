@@ -171,6 +171,45 @@
     update();
   }
 
+  /* ---------- stacked slide deck ---------- */
+
+  function setupStack() {
+    const decks = [...document.querySelectorAll('.gallery--stack')];
+    if (!decks.length) return;
+    const header = document.querySelector('.site-header');
+    const all = [];
+    decks.forEach((deck) => {
+      const frames = [...deck.querySelectorAll('.frame')];
+      frames.forEach((f, i) => {
+        const c = document.createElement('span');
+        c.className = 'stack-count';
+        c.textContent = `${String(i + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')}`;
+        f.appendChild(c);
+        all.push({ f, next: frames[i + 1] || null });
+      });
+    });
+    if (reduce) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const top = (header ? header.offsetHeight : 76) + 16;
+      document.documentElement.style.setProperty('--stack-top', `${top}px`);
+      const vh = window.innerHeight;
+      all.forEach(({ f, next }) => {
+        if (!next) return;
+        const r = next.getBoundingClientRect();
+        // 0 while the next slide is below the fold, 1 once it has covered this one
+        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh - top)));
+        f.style.setProperty('--stack-s', (1 - 0.07 * p).toFixed(4));
+        f.style.setProperty('--stack-dim', (0.45 * p).toFixed(3));
+      });
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+
   /* ---------- colour theme ---------- */
 
   function setupTheme() {
@@ -346,6 +385,7 @@
     setupTransitions();
     setupPreview();
     setupParallax();
+    setupStack();
     enter();
   };
 

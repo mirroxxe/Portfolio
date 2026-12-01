@@ -6,8 +6,9 @@ type: Mobile Application (iOS / Android)
 year: 2026
 summary: Designing an AI-driven, real-time translated messaging experience.
 cover: /images/projects/mova/01.webp
-ratio: 10 / 7
+ratio: 16 / 9
 featureRatio: 16 / 9
+gallery: stack
 images:
   - /images/projects/mova/01.webp
   - /images/projects/mova/02.webp
@@ -15,6 +16,10 @@ images:
   - /images/projects/mova/04.webp
   - /images/projects/mova/05.webp
   - /images/projects/mova/06.webp
+  - /images/projects/mova/07.webp
+  - /images/projects/mova/08.webp
+  - /images/projects/mova/09.webp
+  - /images/projects/mova/10.webp
 ---
 
 ## MOVA — Real-Time Translated Messaging & Voice Assistant
