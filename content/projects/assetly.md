@@ -1,6 +1,6 @@
 ---
 title: Assetly
-order: 5
+order: 6
 category: UI / UX Design
 type: D-Commerce Website
 year: 2025

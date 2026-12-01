@@ -1,6 +1,6 @@
 ---
 title: Healix
-order: 4
+order: 5
 category: UI / UX Design
 type: HealthTech
 year: 2025

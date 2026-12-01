@@ -266,6 +266,7 @@ const projects = readdirSync(projectsDir)
       tools: data.tools || '',
       duration: data.duration || '',
       ratio: data.ratio || '',
+      gallery: data.gallery || '',
       featureRatio: data.featureRatio || '',
       cover: data.cover || images[0] || '',
       images,
@@ -437,7 +438,8 @@ function projectPage(p) {
     `<figure class="frame${half ? ' frame--half' : ''}" data-reveal="clip"${p.ratio ? ` style="--ar:${esc(p.ratio)}"` : ''}>${zoomIcon}<img src="${esc(useImage(src))}" alt="${esc(p.title)} — project image ${i + 1}" width="1388" height="615"${i ? ' loading="lazy"' : ''}></figure>`;
   const galleryParts = [];
   for (let i = 0, pair = false; i < p.images.length; pair = !pair) {
-    if (pair && i + 1 < p.images.length) {
+    // `gallery: stack` shows every image full width (e.g. presentation slides)
+    if (pair && p.gallery !== 'stack' && i + 1 < p.images.length) {
       galleryParts.push(`  <div class="gallery-pair">${fig(p.images[i], i, true)}${fig(p.images[i + 1], i + 1, true)}</div>`);
       i += 2;
     } else {
