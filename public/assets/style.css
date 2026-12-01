@@ -1519,6 +1519,10 @@ html {
   transform-origin: 50% 0;
   transform: scale(var(--stack-s, 1));
   border-radius: 14px;
+  /* never taller than the space under the header, so the whole slide is visible */
+  align-self: center;
+  width: min(100%, calc((100vh - var(--stack-top, 92px) - 24px) * 16 / 9));
+  width: min(100%, calc((100svh - var(--stack-top, 92px) - 24px) * 16 / 9));
 }
 
 .gallery--stack .frame:last-child {
