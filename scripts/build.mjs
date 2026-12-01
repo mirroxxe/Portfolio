@@ -438,8 +438,8 @@ function projectPage(p) {
     `<figure class="frame${half ? ' frame--half' : ''}" data-reveal="clip"${p.ratio ? ` style="--ar:${esc(p.ratio)}"` : ''}>${zoomIcon}<img src="${esc(useImage(src))}" alt="${esc(p.title)} — project image ${i + 1}" width="1388" height="615"${i ? ' loading="lazy"' : ''}></figure>`;
   const galleryParts = [];
   for (let i = 0, pair = false; i < p.images.length; pair = !pair) {
-    // `gallery: stack` shows every image full width (e.g. presentation slides)
-    if (pair && p.gallery !== 'stack' && i + 1 < p.images.length) {
+    // Default: a stacked deck, one image per row. `gallery: pairs` restores the wide / two-up rhythm.
+    if (pair && p.gallery === 'pairs' && i + 1 < p.images.length) {
       galleryParts.push(`  <div class="gallery-pair">${fig(p.images[i], i, true)}${fig(p.images[i + 1], i + 1, true)}</div>`);
       i += 2;
     } else {
@@ -447,7 +447,7 @@ function projectPage(p) {
       i += 1;
     }
   }
-  const gallery = galleryParts.length ? `<div class="gallery${p.gallery === 'stack' ? ' gallery--stack' : ''}">\n${galleryParts.join('\n')}\n</div>` : '';
+  const gallery = galleryParts.length ? `<div class="gallery${p.gallery === 'pairs' ? '' : ' gallery--stack'}">\n${galleryParts.join('\n')}\n</div>` : '';
 
   let nextP = null;
   for (let i = 1; i < projects.length && !nextP; i++) {
