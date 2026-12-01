@@ -1,6 +1,6 @@
 ---
 title: Aura
-order: 1
+order: 2
 category: UI / UX Design
 type: Mobile Application (iOS)
 year: 2026

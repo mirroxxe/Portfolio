@@ -1,6 +1,6 @@
 ---
 title: Balenciaga
-order: 7
+order: 8
 category: UI / UX Design
 type: E-Commerce Website
 year: 2025
